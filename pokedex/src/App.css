@@ -1,0 +1,239 @@
+/* =========================
+   Wrapper externo: fondo y centrado
+   ========================= */
+   .pokedex-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2%;
+    width: 100%;
+    min-height: 90vh;
+    background-color: #222;
+
+    background-image: url('pokedex.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    box-sizing: border-box;
+
+    position: relative; /* importante para que los hijos absolutos se posicionen respecto a él */
+}
+  
+
+.pokedex-container {
+  position: absolute;  /* se mueve relativo al padre */
+  top: 12%;            /* 10% desde arriba del padre */
+  left: 50%;           /* 50% desde la izquierda del padre */
+  transform: translateX(-50%); /* centra horizontalmente respecto al left */
+
+  width: 59%;
+  max-width: 1000px;
+  height: 77%;
+  max-height: 1200px;
+  padding: 2%;
+  border-radius: 2%;
+
+
+  overflow-y: auto;      
+  scrollbar-width: none;        /* Firefox */
+  -ms-overflow-style: none;     /* IE 10+ */
+
+  background-color: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(5px);
+
+  text-align: center;
+  box-shadow: 0 0 1.5em rgba(0, 0, 0, 0.3);
+  box-sizing: border-box;
+
+}
+  
+  /* =========================
+     Título
+     ========================= */
+  .title {
+    font-size: 2em;                 /* relativo al container */
+    margin-bottom: 0.1em;
+    color: #fff;
+  }
+  /* =========================
+   Grid de Pokémon
+   ========================= */
+.pokemon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(20%, 1fr)); /* columnas proporcionales al container */
+  gap: 2%;  /* espacio relativo entre tarjetas */
+  width: 100%;  /* ocupa todo el ancho del container */
+  height: auto;
+  padding: 1%;  /* padding relativo al container */
+  box-sizing: border-box;
+}
+
+/* =========================
+   Tarjetas de Pokémon
+   ========================= */
+   .pokemon-card {
+    display: flex;              /* activa flexbox dentro de la tarjeta */
+    flex-direction: column;     /* si querés que los elementos estén uno arriba del otro */
+    justify-content: space-between; /* distribuye los hijos con espacio entre ellos */
+    align-items: center;        /* centra horizontalmente */
+    
+    width: 100%;             /* 100% del ancho del padre */
+    height: 100%;             /* altura relativa al padre, ajustable */
+    max-width: 100%;         /* no excede el ancho del padre */
+    max-height: 100%;        /* no excede la altura del padre */            /* límite máximo de la tarjeta */
+    padding: 1%;
+    box-sizing: border-box;
+    border-radius: 5%;
+    background-color: rgba(255, 255, 255, 0.85);
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    
+  }
+  
+
+.pokemon-card:hover {
+  transform: scale(1.05);
+}
+
+/* =========================
+   Imagen dentro de la tarjeta
+   ========================= */
+.pokemon-card img {
+  width: 60%;             /* 100% del ancho del padre */
+  height: 60%;             /* altura relativa al padre, ajustable */
+  max-width: 100%;         /* no excede el ancho del padre */
+  max-height: 100%;        /* no excede la altura del padre */
+  object-fit: contain;
+  margin-bottom: 0.5em;
+}
+
+/* =========================
+   Nombre del Pokémon dentro de la tarjeta
+   ========================= */
+.pokemon-card .name {
+  font-size: 0.6em;  /* relativo al font-size base del container */
+  font-weight: bold;
+  color: #333;
+  margin-top: 0.3em;
+}
+
+/* =========================
+   Detalle de Pokémon
+   ========================= */
+.pokemon-detail {
+  color: #fff;
+  text-align: center;
+  padding: 3%;                  /* proporcional al container */
+  width: 100%;
+  height: 105%;
+  box-sizing: border-box;
+  max-height: 400px;
+  overflow-y: auto;      
+  scrollbar-width: none;        /* Firefox */
+  -ms-overflow-style: none;     /* IE 10+ */               /* scroll si hay muchas imágenes */
+}
+
+.pokedex-container::-webkit-scrollbar {
+  display: none;                /* Chrome, Safari, Edge */
+}
+
+.pokemon-detail img {
+  width: 20%;                     /* relativo al tamaño del container */
+  height: auto;
+  margin: 0.5em;
+}
+
+/* =========================
+   Responsive: tablets y móviles
+   ========================= */
+@media (max-width: 768px) {
+  .pokemon-grid {
+    grid-template-columns: repeat(auto-fit, minmax(30%, 1fr));
+    gap: 3%;
+  }
+
+  .pokemon-card img {
+    width: 70%;
+  }
+
+  .pokemon-card .name {
+    font-size: 1em;
+  }
+
+  .pokemon-detail img {
+    width: 25%;
+  }
+}
+
+@media (max-width: 480px) {
+  .pokemon-grid {
+    grid-template-columns: repeat(auto-fit, minmax(40%, 1fr));
+    gap: 4%;
+  }
+
+  .pokemon-card img {
+    width: 80%;
+  }
+
+  .pokemon-card .name {
+    font-size: 0.9em;
+  }
+
+  .pokemon-detail img {
+    width: 30%;
+  }
+}
+
+
+.pagination {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px; /* separación entre botones */
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+}
+
+.pagination button {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(90deg, #0AB9E6, #FF3C28);
+  color: white;
+  border: 2px solid #b6b6b6;
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 2px 2px 5px rgba(37, 36, 36, 0.3);
+  transition: transform 0.6s ease-in-out, box-shadow 0.6s ease-in-out;
+}
+
+.pagination button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #FF3C28, #0AB9E6);
+  opacity: 0;
+  transition: opacity 0.6s ease-in-out;
+  z-index: 0;
+}
+
+.pagination button:hover::before {
+  opacity: 1;
+}
+
+.pagination button span {
+  position: relative;
+  z-index: 1;
+}
+
+.pagination button:hover {
+  transform: scale(1.1); /* escala suave al hacer hover */
+  box-shadow: 4px 4px 8px rgba(0,0,0,0.4);
+}
